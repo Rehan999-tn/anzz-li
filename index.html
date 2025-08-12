@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANZZ STORE - Private Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f8f9fa;
+            color: #333333;
+            min-height: 100vh;
+        }
+        
+        .elegant-border {
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .elegant-border:hover {
+            border-color: rgba(0, 0, 0, 0.15);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .price-tag {
+            position: relative;
+            display: inline-block;
+            color: #4f46e5;
+        }
+        
+        .price-tag::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.4), transparent);
+        }
+        
+        .buy-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: #4f46e5;
+            color: white;
+            border: none;
+        }
+        
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            background: #4338ca;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+        
+        .buy-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .buy-btn:hover::after {
+            left: 100%;
+        }
+        
+        .modern-alert {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(150%);
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1000;
+            max-width: 90%;
+            color: #333;
+            border-radius: 12px;
+        }
+        
+        .modern-alert.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.08), transparent);
+        }
+        
+        .logo-container {
+            position: relative;
+        }
+        
+        .logo-container::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 30%;
+            width: 40%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.5), transparent);
+        }
+        
+        .rounded-logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-12">
+        <!-- Header -->
+        <header class="text-center mb-16">
+            <div class="logo-container flex justify-center mb-8">
+                <img src="./anzz.png" alt="ANZZ STORE Logo" class="rounded-logo">
+            </div>
+            <h1 class="text-4xl font-bold mb-3 tracking-tight text-gray-800">ANZZ STORE</h1>
+            <p class="text-xl text-gray-600 tracking-wider">SELAMAT DATANG DI PANEL PRIVET ANZZ</p>
+            <div class="divider w-1/4 mx-auto mt-8"></div>
+        </header>
+
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Product 1 -->
+            <div class="elegant-border rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Panel 10GB</h3>
+                <p class="text-gray-600 mb-6 text-sm">Panel Pterodactyl (Ram 10GB)</p>
+                <div class="flex items-center mb-6">
+                    <span class="text-3xl font-medium price-tag">Rp 3.000</span>
+                </div>
+                <button onclick="buyProduct('Panel 10GB')" class="buy-btn w-full py-3 px-4 rounded-lg font-medium">
+                    BELI SEKARANG
+                </button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="elegant-border rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Panel Unli</h3>
+                <p class="text-gray-600 mb-6 text-sm">Panel Pterodactyl (Ram Unlimited)</p>
+                <div class="flex items-center mb-6">
+                    <span class="text-3xl font-medium price-tag">Rp 5.000</span>
+                </div>
+                <button onclick="buyProduct('Panel Unli')" class="buy-btn w-full py-3 px-4 rounded-lg font-medium">
+                    BELI SEKARANG
+                </button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="elegant-border rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Ress Panel</h3>
+                <p class="text-gray-600 mb-6 text-sm">Reseller Panel Pterodactyl</p>
+                <div class="flex items-center mb-6">
+                    <span class="text-3xl font-medium price-tag">Rp 10.000</span>
+                </div>
+                <button onclick="buyProduct('Ress Panel')" class="buy-btn w-full py-3 px-4 rounded-lg font-medium">
+                    BELI SEKARANG
+                </button>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="elegant-border rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Admin Panel</h3>
+                <p class="text-gray-600 mb-6 text-sm">ADP Pterodactyl</p>
+                <div class="flex items-center mb-6">
+                    <span class="text-3xl font-medium price-tag">Rp 15.000</span>
+                </div>
+                <button onclick="buyProduct('Admin Panel')" class="buy-btn w-full py-3 px-4 rounded-lg font-medium">
+                    BELI SEKARANG
+                </button>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="elegant-border rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">PT Panel</h3>
+                <p class="text-gray-600 mb-6 text-sm">PT Panel Pterodactyl</p>
+                <div class="flex items-center mb-6">
+                    <span class="text-3xl font-medium price-tag">Rp 20.000</span>
+                </div>
+                <button onclick="buyProduct('PT Panel')" class="buy-btn w-full py-3 px-4 rounded-lg font-medium">
+                    BELI SEKARANG
+                </button>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="elegant-border rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Owner Panel</h3>
+                <p class="text-gray-600 mb-6 text-sm">Akses semua panel (All Access)</p>
+                <div class="flex items-center mb-6">
+                    <span class="text-3xl font-medium price-tag">Rp 30.000</span>
+                </div>
+                <button onclick="buyProduct('Owner Panel')" class="buy-btn w-full py-3 px-4 rounded-lg font-medium">
+                    BELI SEKARANG
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-20 text-center">
+            <div class="divider w-full mb-6"></div>
+            <p class="text-gray-500 text-sm">© 2025 ANZZ STORE. All rights reserved.</p>
+            <p class="mt-3 text-gray-600 text-sm">Contact: <a href="https://t.me/Anzz_Cool1" class="text-indigo-600 hover:text-indigo-800">@Anzz_Cool1</a></p>
+        </footer>
+    </div>
+
+    <!-- Modern Alert -->
+    <div id="alert" class="modern-alert">
+        <div class="p-4 flex justify-between items-center">
+            <div>
+                <p id="alert-message" class="font-medium"></p>
+            </div>
+            <button onclick="closeAlert()" class="text-gray-500 hover:text-gray-700 ml-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function buyProduct(productName) {
+            // Show alert
+            document.getElementById('alert-message').textContent = `Mengarahkan Ke Telegram...`;
+            const alertElement = document.getElementById('alert');
+            alertElement.classList.add('show');
+            
+            // Redirect after 1.5 seconds
+            setTimeout(() => {
+                window.location.href = 'https://t.me/Anzz_Cool1';
+            }, 1500);
+        }
+
+        function closeAlert() {
+            const alertElement = document.getElementById('alert');
+            alertElement.classList.remove('show');
+        }
+
+        // Close alert automatically after 4 seconds
+        setTimeout(() => {
+            closeAlert();
+        }, 4000);
+    </script>
+</body>
+</html>
